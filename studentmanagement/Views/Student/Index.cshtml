@@ -1,0 +1,19 @@
+﻿@model IEnumerable<studentmanagement.Models.student>
+
+@{
+    ViewData["Title"] = "Student List";
+}
+
+<h2>Student List</h2>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px;">
+    @foreach (var s in Model)
+    {
+        <div style="border:1px solid #ccc; padding:10px; width:200px; text-align:center;">
+            <img src="@s.Image" alt="@s.Name" style="width:100px; height:100px; border-radius:50%;" />
+            <h4>@s.Name</h4>
+            <p>@s.Address</p>
+            <a asp-controller="Student" asp-action="Details" asp-route-id="@s.Id">Details</a>
+        </div>
+    }
+</div>
